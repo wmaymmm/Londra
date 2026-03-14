@@ -1,0 +1,58 @@
+:root {
+    --bg: #0a0b10;
+    --accent: #00d2ff;
+    --glass: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 250px; height: 250px;
+    background: var(--accent);
+    filter: blur(120px);
+    opacity: 0.3;
+    z-index: -1;
+}
+
+h1, h3 { font-family: 'Permanent Marker', cursive; }
+
+header { text-align: center; padding: 50px 20px 20px; }
+header span { color: var(--accent); }
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: 0.4s;
+}
+
+.long { grid-column: span 2; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.8s all ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.pulse { animation: breathing 3s infinite; cursor: pointer; }
+@keyframes breathing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
